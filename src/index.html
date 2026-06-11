@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flexbox 圣杯布局组件 - 使用文档</title>
+  <style>
+    /* === 文档页面自身样式 === */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.8;
+      color: #333;
+      background: #f8f9fa;
+    }
+    .doc-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    h1 {
+      font-size: 2em;
+      color: #2c3e50;
+      border-bottom: 3px solid #3498db;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      font-size: 1.5em;
+      color: #2c3e50;
+      margin-top: 40px;
+      margin-bottom: 16px;
+      padding-left: 12px;
+      border-left: 4px solid #3498db;
+    }
+    h3 {
+      font-size: 1.15em;
+      color: #34495e;
+      margin-top: 24px;
+      margin-bottom: 10px;
+    }
+    p { margin-bottom: 14px; }
+    code {
+      background: #e8ecf1;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.9em;
+      color: #c0392b;
+    }
+    pre {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 20px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+    .keyword { color: #e74c3c; }
+    .value { color: #2ecc71; }
+    .comment { color: #7f8c8d; }
+    .selector { color: #f39c12; }
+    .property { color: #3498db; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      background: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid #e9ecef;
+    }
+    th {
+      background: #2c3e50;
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f1f3f5; }
+    .tip {
+      background: #eaf6ff;
+      border-left: 4px solid #3498db;
+      padding: 14px 18px;
+      margin: 18px 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .tip strong { color: #2980b9; }
+    .warning {
+      background: #fff8e1;
+      border-left: 4px solid #f39c12;
+      padding: 14px 18px;
+      margin: 18px 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .warning strong { color: #e67e22; }
+
+    /* === Demo 展示框 === */
+    .demo-box {
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .demo-label {
+      background: #eee;
+      padding: 8px 16px;
+      font-size: 0.85em;
+      color: #666;
+      font-weight: 600;
+      border-bottom: 1px solid #ddd;
+    }
+    .demo-content {
+      background: #fff;
+    }
+
+    /* === 圣杯布局 Demo 样式（内嵌版） === */
+    .demo-holy-grail {
+      display: flex;
+      flex-direction: column;
+      min-height: 350px;
+    }
+    .demo-header {
+      flex-shrink: 0;
+      padding: 18px 20px;
+      background: #2c3e50;
+      color: #ecf0f1;
+      font-weight: 600;
+      font-size: 1.05em;
+    }
+    .demo-main {
+      flex: 1;
+      padding: 20px;
+      background: #ecf0f1;
+      color: #2c3e50;
+    }
+    .demo-footer {
+      flex-shrink: 0;
+      padding: 14px 20px;
+      background: #2c3e50;
+      color: #ecf0f1;
+      font-size: 0.9em;
+    }
+
+    /* 三栏 Demo */
+    .demo-main-3col {
+      flex: 1;
+      display: flex;
+      flex-direction: row;
+      gap: 16px;
+      padding: 16px;
+      background: #ecf0f1;
+    }
+    .demo-sidebar {
+      flex: 0 0 140px;
+      background: #bdc3c7;
+      padding: 14px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      color: #2c3e50;
+    }
+    .demo-center {
+      flex: 1;
+      background: #fff;
+      padding: 14px;
+      border-radius: 4px;
+      color: #333;
+    }
+
+    /* 动态高度 Demo */
+    .demo-main-dynamic {
+      flex: 1;
+      padding: 20px;
+      background: #ecf0f1;
+      color: #2c3e50;
+    }
+    #dynamic-content {
+      min-height: 40px;
+      transition: min-height 0.3s;
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 18px;
+      margin: 6px 6px 0 0;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9em;
+      color: #fff;
+      background: #3498db;
+    }
+    .btn:hover { background: #2980b9; }
+    .btn--secondary { background: #95a5a6; }
+    .btn--secondary:hover { background: #7f8c8d; }
+  </style>
+</head>
+<body>
+<div class="doc-container">
+
+  <!-- ==================== 标题 ==================== -->
+  <h1>Flexbox 圣杯布局组件 - 使用文档</h1>
+  <p>
+    圣杯布局（Holy Grail Layout）是一种经典的页面布局模式：页面由顶部
+    <strong>Header</strong>、中间 <strong>Main</strong>、底部
+    <strong>Footer</strong> 三个区域组成。其中 Header 和 Footer 高度固定，Main 区域
+    <strong>自适应填充</strong>剩余可用空间，使 Footer 始终紧贴视口底部（即使内容较少）。
+  </p>
+  <p>本文档介绍如何使用 CSS Flexbox 实现该布局，并提供可运行的示例代码。</p>
+
+  <!-- ==================== 核心原理 ==================== -->
+  <h2>1. 核心原理</h2>
+  <p>Flexbox 圣杯布局仅依赖三条核心 CSS 规则：</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>CSS 属性</th>
+        <th>应用目标</th>
+        <th>作用说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>display: flex; flex-direction: column;</code></td>
+        <td>外层容器</td>
+        <td>将子元素（header/main/footer）从上到下垂直排列</td>
+      </tr>
+      <tr>
+        <td><code>min-height: 100vh;</code></td>
+        <td>外层容器</td>
+        <td>确保容器至少占满整个视口高度</td>
+      </tr>
+      <tr>
+        <td><code>flex: 1;</code></td>
+        <td>Main 区域</td>
+        <td>让 Main 弹性增长，占据所有剩余空间</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="tip">
+    <strong>原理图解：</strong>
+    <code>flex: 1</code> 等价于 <code>flex-grow: 1; flex-shrink: 1; flex-basis: 0%;</code>。
+    当容器高度大于 Header + Main内容 + Footer 的总高度时，Main 会自动伸展填满差值；
+    当 Main 内容超出视口时，页面自然滚动，Footer 跟在内容之后。
+  </div>
+
+  <!-- ==================== 基础用法 ==================== -->
+  <h2>2. 基础用法</h2>
+
+  <h3>2.1 HTML 结构</h3>
+  <pre><code><span class="comment">&lt;!-- 外层容器使用 .holy-grail 类 --&gt;</span>
+<span class="keyword">&lt;div</span> <span class="value">class="holy-grail"</span><span class="keyword">&gt;</span>
+
+  <span class="comment">&lt;!-- Header：固定高度，不被压缩 --&gt;</span>
+  <span class="keyword">&lt;header</span> <span class="value">class="holy-grail__header"</span><span class="keyword">&gt;</span>
+    页头内容
+  <span class="keyword">&lt;/header&gt;</span>
+
+  <span class="comment">&lt;!-- Main：flex: 1 自适应占满剩余空间 --&gt;</span>
+  <span class="keyword">&lt;main</span> <span class="value">class="holy-grail__main"</span><span class="keyword">&gt;</span>
+    主要内容区域
+  <span class="keyword">&lt;/main&gt;</span>
+
+  <span class="comment">&lt;!-- Footer：固定高度，不被压缩 --&gt;</span>
+  <span class="keyword">&lt;footer</span> <span class="value">class="holy-grail__footer"</span><span class="keyword">&gt;</span>
+    页脚内容
+  <span class="keyword">&lt;/footer&gt;</span>
+
+<span class="keyword">&lt;/div&gt;</span></code></pre>
+
+  <h3>2.2 CSS 样式</h3>
+  <pre><code><span class="comment">/* 外层容器：纵向 Flex 布局，撑满视口 */</span>
+<span class="selector">.holy-grail</span> {
+  <span class="property">display</span>: <span class="value">flex</span>;
+  <span class="property">flex-direction</span>: <span class="value">column</span>;
+  <span class="property">min-height</span>: <span class="value">100vh</span>;
+}
+
+<span class="comment">/* Header：固定高度，不被压缩 */</span>
+<span class="selector">.holy-grail__header</span> {
+  <span class="property">flex-shrink</span>: <span class="value">0</span>;
+  <span class="property">padding</span>: <span class="value">20px</span>;
+}
+
+<span class="comment">/* Main：自适应 - 占据全部剩余空间 */</span>
+<span class="selector">.holy-grail__main</span> {
+  <span class="property">flex</span>: <span class="value">1</span>;
+  <span class="property">padding</span>: <span class="value">20px</span>;
+}
+
+<span class="comment">/* Footer：固定高度，不被压缩 */</span>
+<span class="selector">.holy-grail__footer</span> {
+  <span class="property">flex-shrink</span>: <span class="value">0</span>;
+  <span class="property">padding</span>: <span class="value">20px</span>;
+}</code></pre>
+
+  <div class="tip">
+    <strong>关键要点：</strong>
+    Header 和 Footer 设置 <code>flex-shrink: 0</code> 防止在空间不足时被压缩；
+    Main 设置 <code>flex: 1</code> 使其弹性增长填满剩余空间。仅需这三条规则即可完成圣杯布局。
+  </div>
+
+  <!-- ==================== 实时 Demo ==================== -->
+  <h2>3. 实时演示</h2>
+
+  <h3>3.1 基础圣杯布局</h3>
+  <p>下方是一个高度 350px 的容器中运行的圣杯布局。Header 和 Footer 高度由内容决定，Main 自动填满中间空间：</p>
+
+  <div class="demo-box">
+    <div class="demo-label">Demo - 基础圣杯布局</div>
+    <div class="demo-content">
+      <div class="demo-holy-grail">
+        <header class="demo-header">Header - 页头区域（flex-shrink: 0）</header>
+        <main class="demo-main">
+          <strong>Main - 内容区域（flex: 1）</strong>
+          <p style="margin-top:10px;">
+            这个区域会自动占据 Header 和 Footer 之间的所有剩余空间。
+            无论内容多少，Footer 始终在底部。
+          </p>
+        </main>
+        <footer class="demo-footer">Footer - 页脚区域（flex-shrink: 0）</footer>
+      </div>
+    </div>
+  </div>
+
+  <h3>3.2 内容自适应演示</h3>
+  <p>点击按钮动态添加或减少内容，观察 Main 区域如何自适应变化，Footer 始终跟在最后：</p>
+
+  <div class="demo-box">
+    <div class="demo-label">Demo - 动态内容自适应</div>
+    <div class="demo-content">
+      <div class="demo-holy-grail" style="min-height:300px;" id="dynamic-demo">
+        <header class="demo-header">Header</header>
+        <main class="demo-main-dynamic">
+          <div id="dynamic-content">
+            <p>初始内容 - 点击下方按钮添加更多内容。</p>
+          </div>
+          <div style="margin-top:14px;">
+            <button class="btn" onclick="addContent()">+ 添加内容</button>
+            <button class="btn btn--secondary" onclick="clearContent()">清空内容</button>
+          </div>
+        </main>
+        <footer class="demo-footer">Footer - 始终在底部</footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 进阶用法 ==================== -->
+  <h2>4. 进阶：Main 区域三栏布局</h2>
+  <p>
+    经典圣杯布局常在 Main 区域内部再嵌套一层水平 Flex 布局，形成
+    <strong>左侧边栏 + 中间内容 + 右侧边栏</strong> 的三栏结构：
+  </p>
+
+  <h3>4.1 HTML 结构</h3>
+  <pre><code><span class="keyword">&lt;main</span> <span class="value">class="holy-grail__main holy-grail__main--three-column"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;aside</span> <span class="value">class="holy-grail__sidebar"</span><span class="keyword">&gt;</span>左侧边栏<span class="keyword">&lt;/aside&gt;</span>
+  <span class="keyword">&lt;section</span> <span class="value">class="holy-grail__content"</span><span class="keyword">&gt;</span>主内容<span class="keyword">&lt;/section&gt;</span>
+  <span class="keyword">&lt;aside</span> <span class="value">class="holy-grail__sidebar"</span><span class="keyword">&gt;</span>右侧边栏<span class="keyword">&lt;/aside&gt;</span>
+<span class="keyword">&lt;/main&gt;</span></code></pre>
+
+  <h3>4.2 CSS 样式</h3>
+  <pre><code><span class="selector">.holy-grail__main--three-column</span> {
+  <span class="property">display</span>: <span class="value">flex</span>;
+  <span class="property">flex-direction</span>: <span class="value">row</span>;
+  <span class="property">gap</span>: <span class="value">20px</span>;
+}
+
+<span class="comment">/* 侧边栏：固定宽度 */</span>
+<span class="selector">.holy-grail__sidebar</span> {
+  <span class="property">flex</span>: <span class="value">0 0 200px</span>;
+}
+
+<span class="comment">/* 中间内容：自适应宽度 */</span>
+<span class="selector">.holy-grail__content</span> {
+  <span class="property">flex</span>: <span class="value">1</span>;
+}
+
+<span class="comment">/* 移动端响应式：三栏变单栏 */</span>
+<span class="selector">@media (max-width: 768px)</span> {
+  <span class="selector">.holy-grail__main--three-column</span> {
+    <span class="property">flex-direction</span>: <span class="value">column</span>;
+  }
+  <span class="selector">.holy-grail__sidebar</span> {
+    <span class="property">flex</span>: <span class="value">none</span>;
+  }
+}</code></pre>
+
+  <h3>4.3 三栏布局 Demo</h3>
+  <div class="demo-box">
+    <div class="demo-label">Demo - 三栏圣杯布局</div>
+    <div class="demo-content">
+      <div class="demo-holy-grail">
+        <header class="demo-header">Header</header>
+        <main class="demo-main-3col">
+          <aside class="demo-sidebar"><strong>左侧边栏</strong><br>flex: 0 0 140px<br>固定宽度</aside>
+          <section class="demo-center"><strong>中间内容区</strong><br>flex: 1<br>自适应填满剩余宽度，内容区域会根据窗口大小自动伸缩。</section>
+          <aside class="demo-sidebar"><strong>右侧边栏</strong><br>flex: 0 0 140px<br>固定宽度</aside>
+        </main>
+        <footer class="demo-footer">Footer</footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== API 参考 ==================== -->
+  <h2>5. CSS 类名参考</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>CSS 类名</th>
+        <th>作用</th>
+        <th>核心 Flex 属性</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>.holy-grail</code></td>
+        <td>外层容器</td>
+        <td><code>display: flex; flex-direction: column; min-height: 100vh;</code></td>
+      </tr>
+      <tr>
+        <td><code>.holy-grail__header</code></td>
+        <td>头部区域</td>
+        <td><code>flex-shrink: 0;</code></td>
+      </tr>
+      <tr>
+        <td><code>.holy-grail__main</code></td>
+        <td>主内容区域（自适应）</td>
+        <td><code>flex: 1;</code></td>
+      </tr>
+      <tr>
+        <td><code>.holy-grail__footer</code></td>
+        <td>底部区域</td>
+        <td><code>flex-shrink: 0;</code></td>
+      </tr>
+      <tr>
+        <td><code>.holy-grail__main--three-column</code></td>
+        <td>Main 区域三栏变体</td>
+        <td><code>display: flex; flex-direction: row;</code></td>
+      </tr>
+      <tr>
+        <td><code>.holy-grail__sidebar</code></td>
+        <td>侧边栏（固定宽度）</td>
+        <td><code>flex: 0 0 200px;</code></td>
+      </tr>
+      <tr>
+        <td><code>.holy-grail__content</code></td>
+        <td>三栏中间内容区</td>
+        <td><code>flex: 1;</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== 快速使用 ==================== -->
+  <h2>6. 快速使用</h2>
+  <p>在你的项目中引入 <code>style.css</code> 即可使用：</p>
+
+  <pre><code><span class="comment">&lt;!-- 引入圣杯布局样式 --&gt;</span>
+<span class="keyword">&lt;link</span> <span class="value">rel="stylesheet" href="style.css"</span><span class="keyword">&gt;</span>
+
+<span class="comment">&lt;!-- 使用布局 --&gt;</span>
+<span class="keyword">&lt;div</span> <span class="value">class="holy-grail"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;header</span> <span class="value">class="holy-grail__header"</span><span class="keyword">&gt;</span>...<span class="keyword">&lt;/header&gt;</span>
+  <span class="keyword">&lt;main</span> <span class="value">class="holy-grail__main"</span><span class="keyword">&gt;</span>...<span class="keyword">&lt;/main&gt;</span>
+  <span class="keyword">&lt;footer</span> <span class="value">class="holy-grail__footer"</span><span class="keyword">&gt;</span>...<span class="keyword">&lt;/footer&gt;</span>
+<span class="keyword">&lt;/div&gt;</span></code></pre>
+
+  <!-- ==================== 注意事项 ==================== -->
+  <h2>7. 注意事项</h2>
+
+  <div class="warning">
+    <strong>浏览器兼容性：</strong>
+    Flexbox 在所有现代浏览器（Chrome、Firefox、Safari、Edge）中均完全支持。IE 10/11 需要
+    <code>-ms-</code> 前缀，IE 9 及以下不支持。
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>注意点</th>
+        <th>说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>使用 <code>min-height</code> 而非 <code>height</code></td>
+        <td>使用 <code>min-height: 100vh</code> 可确保内容超出视口时页面正常滚动，而 <code>height: 100vh</code> 会导致内容被截断。</td>
+      </tr>
+      <tr>
+        <td>Header/Footer 防压缩</td>
+        <td>为 Header 和 Footer 添加 <code>flex-shrink: 0</code>，防止在空间不足时被 Flex 算法压缩高度。</td>
+      </tr>
+      <tr>
+        <td><code>html, body</code> 的高度</td>
+        <td>如果使用 <code>height: 100%</code> 代替 <code>100vh</code>，需确保 <code>html</code> 和 <code>body</code> 的高度也设为 <code>100%</code>。</td>
+      </tr>
+      <tr>
+        <td>margin 塌陷</td>
+        <td>Flex 容器内不会发生外边距塌陷（margin collapsing），这是 Flex 布局的优势之一。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>8. 文件结构</h2>
+  <pre><code>src/
+├── index.html    <span class="comment"># 本文档（含实时 Demo）</span>
+└── style.css     <span class="comment"># 圣杯布局核心样式（可直接引入项目使用）</span></code></pre>
+
+</div>
+
+<script>
+  let paraCount = 0;
+  function addContent() {
+    paraCount++;
+    const p = document.createElement('p');
+    p.style.marginTop = '8px';
+    p.style.padding = '8px 12px';
+    p.style.background = '#d5f5e3';
+    p.style.borderRadius = '4px';
+    p.textContent = '新增内容段落 #' + paraCount + ' - Main 区域随内容增长而扩展，Footer 被推到更下方。';
+    document.getElementById('dynamic-content').appendChild(p);
+  }
+  function clearContent() {
+    const container = document.getElementById('dynamic-content');
+    container.innerHTML = '<p>初始内容 - 点击下方按钮添加更多内容。</p>';
+    paraCount = 0;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+/* ============================================
+   Flexbox 圣杯布局 (Holy Grail Layout)
+   核心样式文件
+   ============================================ */
+
+/* --- 重置与基础 --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+/* --- 圣杯布局容器 --- */
+.holy-grail {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* --- Header 区域 --- */
+.holy-grail__header {
+  flex-shrink: 0;        /* 不被压缩 */
+  padding: 20px;
+  background-color: #2c3e50;
+  color: #ecf0f1;
+}
+
+/* --- Main 内容区（自适应） --- */
+.holy-grail__main {
+  flex: 1;               /* 占据所有剩余空间 */
+  padding: 20px;
+  background-color: #ecf0f1;
+}
+
+/* --- Footer 区域 --- */
+.holy-grail__footer {
+  flex-shrink: 0;        /* 不被压缩 */
+  padding: 20px;
+  background-color: #2c3e50;
+  color: #ecf0f1;
+}
+
+/* ============================================
+   进阶：Main 区域三栏布局
+   ============================================ */
+.holy-grail__main--three-column {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  padding: 20px;
+}
+
+.holy-grail__sidebar {
+  flex: 0 0 200px;       /* 固定宽度侧边栏 */
+  padding: 15px;
+  background-color: #bdc3c7;
+  border-radius: 4px;
+}
+
+.holy-grail__content {
+  flex: 1;               /* 中间内容区自适应 */
+  padding: 15px;
+  background-color: #ffffff;
+  border-radius: 4px;
+}
+
+/* --- 响应式适配 --- */
+@media (max-width: 768px) {
+  .holy-grail__main--three-column {
+    flex-direction: column;
+  }
+
+  .holy-grail__sidebar {
+    flex: none;
+  }
+}
