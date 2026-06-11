@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flexbox 圣杯布局 - 使用文档与示例</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<!--
+  ╔═══════════════════════════════════════════════════════╗
+  ║  Flexbox 圣杯布局 (Holy Grail Layout)                ║
+  ║                                                       ║
+  ║  布局结构：                                            ║
+  ║  ┌──────────────────────────────────────────┐         ║
+  ║  │               Header                     │         ║
+  ║  ├────────┬───────────────────┬─────────────┤         ║
+  ║  │ Left   │                   │   Right     │         ║
+  ║  │Sidebar │     Content       │   Sidebar   │         ║
+  ║  │        │   (flex: 1)       │             │         ║
+  ║  ├────────┴───────────────────┴─────────────┤         ║
+  ║  │               Footer                     │         ║
+  ║  └──────────────────────────────────────────┘         ║
+  ║                                                       ║
+  ║  核心原理：                                            ║
+  ║  1. 外层容器 flex-direction: column                   ║
+  ║     → header / main / footer 垂直堆叠                 ║
+  ║  2. main 设置 flex: 1                                 ║
+  ║     → 自动填充中间剩余高度                             ║
+  ║  3. main 内部 flex-direction: row                     ║
+  ║     → sidebar / content / sidebar 水平排列            ║
+  ║  4. content 设置 flex: 1                              ║
+  ║     → 自适应填充中间剩余宽度                           ║
+  ║  5. flex 子元素默认等高                                 ║
+  ║     → 三列自动保持等高（圣杯布局的核心诉求）            ║
+  ╚═══════════════════════════════════════════════════════╝
+-->
+
+<body>
+
+  <!-- ====== 页面容器（flex column） ====== -->
+  <div class="page">
+
+    <!-- ====== Header：固定高度 64px，flex-shrink: 0 防止被压缩 ====== -->
+    <header class="header">
+      Flexbox 圣杯布局 Demo
+    </header>
+
+    <!-- ====== Main：flex: 1 占据剩余高度，内部 flex row 实现三列 ====== -->
+    <main class="main">
+
+      <!-- 左侧栏：固定宽度 200px -->
+      <aside class="sidebar-left">
+        <nav>
+          <ul class="nav-list">
+            <li class="active">首页</li>
+            <li>文档</li>
+            <li>组件</li>
+            <li>API 参考</li>
+            <li>示例</li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- 中间内容区：flex: 1 自适应宽度，高度与侧栏等高 -->
+      <section class="content">
+        <h2>Flexbox 圣杯布局使用说明</h2>
+
+        <p>
+          <strong>圣杯布局（Holy Grail Layout）</strong>是 Web 开发中最经典的页面布局模式之一，
+          它由顶部导航（Header）、底部版权（Footer）以及中间三列（左侧栏 + 主内容 + 右侧栏）组成。
+          核心要求是：中间内容区自适应宽度和高度，三列保持等高。
+        </p>
+
+        <p>
+          使用 Flexbox 实现圣杯布局只需关注两个层级的 flex 容器：
+        </p>
+
+        <p>
+          <strong>第一层 — 垂直布局（header / main / footer）：</strong><br>
+          将页面容器设为 <code>display: flex; flex-direction: column;</code>，
+          并设置 <code>min-height: 100vh</code> 使其充满整个视口。
+          Header 和 Footer 使用 <code>flex-shrink: 0</code> 保持固定高度，
+          Main 区域使用 <code>flex: 1</code> 自动填充剩余空间。
+        </p>
+
+        <p>
+          <strong>第二层 — 水平布局（sidebar / content / sidebar）：</strong><br>
+          将 Main 区域设为 <code>display: flex; flex-direction: row;</code>，
+          左右侧栏设置固定宽度并加上 <code>flex-shrink: 0</code>，
+          中间内容区使用 <code>flex: 1</code> 自适应宽度。
+        </p>
+
+        <p>
+          <strong>等高特性：</strong>Flexbox 的 row 方向布局天然具有等高特性 ——
+          同一行中的 flex 子元素默认 <code>align-items: stretch</code>，
+          会自动拉伸到与最高子元素相同的高度，无需任何额外 hack。
+        </p>
+
+        <h2>关键 CSS 属性一览</h2>
+
+        <p>
+          <code>display: flex</code> — 启用 flex 布局<br>
+          <code>flex-direction: column</code> — 子元素垂直排列<br>
+          <code>flex-direction: row</code> — 子元素水平排列<br>
+          <code>flex: 1</code> — 元素可伸缩，占据剩余空间<br>
+          <code>flex-shrink: 0</code> — 元素不可被压缩，保持设定尺寸<br>
+          <code>min-height: 100vh</code> — 容器至少占满视口高度
+        </p>
+      </section>
+
+      <!-- 右侧栏：固定宽度 180px -->
+      <aside class="sidebar-right">
+        <div class="widget">
+          <div class="widget-title">相关链接</div>
+          <div class="widget-item">MDN Flexbox</div>
+          <div class="widget-item">CSS-Tricks Guide</div>
+          <div class="widget-item">Flexbox Froggy</div>
+        </div>
+        <div class="widget">
+          <div class="widget-title">兼容性</div>
+          <div class="widget-item">Chrome 29+</div>
+          <div class="widget-item">Firefox 28+</div>
+          <div class="widget-item">Safari 9+</div>
+          <div class="widget-item">Edge 12+</div>
+        </div>
+      </aside>
+
+    </main>
+
+    <!-- ====== Footer：固定高度 48px，flex-shrink: 0 防止被压缩 ====== -->
+    <footer class="footer">
+      &copy; 2026 Flexbox Holy Grail Layout Demo
+    </footer>
+
+  </div>
+
+</body>
+</html>
